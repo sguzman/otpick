@@ -145,3 +145,19 @@ OTPick is post-MVP and follows maintained Semantic Versioning and Conventional C
 ## License
 
 MIT OR Apache-2.0.
+
+## Nix
+
+The repository provides a Linux package, an app, a development shell, and
+a package build check. From a checkout
+
+```sh
+rom build .#otpick
+nix run .#otpick
+nix develop
+nix flake check
+```
+
+Other flakes can pin `github:sguzman/otpick` as an input and use
+`inputs.otpick.packages.${system}.default`. Commit the consuming
+flake's lockfile to retain the selected revision.
